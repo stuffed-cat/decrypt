@@ -1,17 +1,17 @@
 所以如果你使用的是ZFS这种专门为可恢复设计的FileSystem
 所以 zpool import 应该能直接成功——根块在完好区、uberblock 在盘尾也完好、indirect blocks 也完好。
-唯一的问题是：前 1027MiB 里如果有 data block 被密文覆盖，那些 block 的 checksum 会 fail，但 ZFS 的 copy-on-write 特性意味着只要 uberblock 指向的 rootbp 能读，
-┌──────────────────────────────────────────────┐
-│  HDD 0..11 布局                               │
-│                                              │
-│  [0 ─── 1027MiB]  ← 密文破坏区（勒索覆写）     │
-│  [1027MiB ─── 464GiB]  ← 明文完好区 ✓         │
-│                                              │
-│  根块 DVA 位置：                               │
-│    DVA0: HDD5+6  @ 0x2E62185000  ← 在完好区内 │
-│    DVA1: HDD9+10 @ 0x1494B40000 ← 在完好区内  │
-│    DVA2: HDD1+2  @ 0x34566F3000 ← 在完好区内  │
-└──────────────────────────────────────────────┘
+唯一的问题是：前 1027MiB 里如果有 data block 被密文覆盖，那些 block 的 checksum 会 fail，但 ZFS 的 copy-on-write 特性意味着只要 uberblock 指向的 rootbp 能读，  
+┌──────────────────────────────────────────────┐  
+│  HDD 0..11 布局                               │  
+│                                              │  
+│  [0 ─── 1027MiB]  ← 密文破坏区（勒索覆写）     │  
+│  [1027MiB ─── 464GiB]  ← 明文完好区 ✓         │  
+│                                              │  
+│  根块 DVA 位置：                               │  
+│    DVA0: HDD5+6  @ 0x2E62185000  ← 在完好区内 │  
+│    DVA1: HDD9+10 @ 0x1494B40000 ← 在完好区内  │  
+│    DVA2: HDD1+2  @ 0x34566F3000 ← 在完好区内  │  
+└──────────────────────────────────────────────┘  
 For VMs, the first 1027MiB is almost insignificant. The system itself likely exceeds this amount
 
 根块可读（偏移修正后 Fletcher-4 MATCH）
