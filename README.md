@@ -45,3 +45,19 @@ For VMs, the first 1027MiB is almost insignificant. The system itself likely exc
 | `probe_webbase.txt` | base VMDK 描述符 | `[VMNAME]-flat.vmdk` = 512 GiB，thin-provisioned，lsilogic |
 | `probe_webdesc.txt` | delta 描述符 | `[VMNAME]-000001-delta.vmdk`，vmfsSparse |
 | `probe_webvmsd.txt` | VMSD | 快照「<SNAPSHOT-NAME>」，1 块磁盘 |
+
+## 3. 已恢复的 ZFS 对象元数据（dnode dump）——脱敏版
+
+通过 `zdb` 在隔离环境读取以下对象的完整 dnode 与 indirect block 指针：
+
+| 对象 | 路径 | 大小 | 层级 | 状态 |
+|---|---|---|---|---|
+| `<OBJ-1>` | `/web server for ubuntu/web server for ubuntu-flat.vmdk` | 512 GiB | L4 | dnode + L3 根指针可读；SHA-256 已记录 |
+| `<OBJ-2>` | `/mail/mail-flat.vmdk` | 64 GiB | L4 | dnode + L3 根指针可读 |
+| `<OBJ-3>` | `/mail/mail-000001-delta.vmdk` | 320 MiB | L3 | dnode + L2 根指针可读 |
+| `<OBJ-4>` | `/web server for ubuntu/web server for ubuntu-000001-delta.vmdk` | 376 GiB | L4 | dnode + 1802 条 indirect block 行全部可读 |
+
+此外，`<DNODE-DUMP-FILE>`（430 KB）包含整个 dataset 的完整 dnode 树 dump：
+- 根目录 `<OBJ-ROOT>`（`/`）的 microzap 列出 41 个顶层条目
+- 所有 VM 目录（obj `<DIR-OBJ-LIST>`）的 Fat ZAP / microzap 内容
+- 每个文件的 dnode：size、mtime、ctime、gen、mode、parent、links
