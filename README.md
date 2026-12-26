@@ -19,6 +19,7 @@ For VMs, the first 1027MiB is almost insignificant. The system itself likely exc
 根块可读（偏移修正后 Fletcher-4 MATCH）
 密文只破坏了前 1027MiB（每块盘的前 ~1GiB 被勒索软件覆写）
 这个 ddump 证明 object 264 的 L3 block 完好
-那整个 pool 的状态就是：只有每块盘最前面那一小条被加密了，后面 463GiB 全是明文——
-而对于VM，前1027MiB重要？不重要,通常来说都是无关数据
-哦，对了，我们在计划把我们解密的过程和资料完整上传并开源，目前包含ext4 toolkit和其他东西，时间太紧缺，来不及。会完善repo
+那整个 pool 的状态就是：只有每块盘最前面那一小条被加密了，后面 463GiB 全是明文——  
+而对于VM，前1027MiB重要？不重要,通常来说都是无关数据  
+哦，对了，我们在计划把我们解密的过程和资料完整上传并开源，目前包含ext4 toolkit和其他东西，时间太紧缺，来不及。会完善repo  
+期待我明天的上传？hack————
