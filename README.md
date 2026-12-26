@@ -24,19 +24,24 @@ For VMs, the first 1027MiB is almost insignificant. The system itself likely exc
 哦，对了，我们在计划把我们解密的过程和资料完整上传并开源，目前包含ext4 toolkit和其他东西，时间太紧缺，来不及。会完善repo  
 期待我明天的上传？hack————
 
+## 2. 已恢复的虚拟机描述符
 
-## 1. 池身份与拓扑（已恢复）
+从 ZFS inline 对象（dnode bonus / 小文件）直接读出以下 VM 的完整配置：
 
-| 项目 | 值 |
-|---|---|
-| 池名 | `RIAD6 iSCSI`（原文拼写） |
-| Pool GUID | `0xd67ed7e22357b5a2` |
-| 原始主机名 | `truenas` |
-| 拓扑 | 单个 `raidz` vdev，`nparity=1`（RAID-Z1） |
-| 成员盘 | HDD1–HDD12（成员编号 0–11），GUID 与分区 UUID 逐一对应 |
-| 最新 uberblock | `txg=10720638`，SPA version 5000，software version 5000 |
-| 根块 DVA | DVA0=HDD5+6 @ `0x2E62185000`；DVA1=HDD9+10 @ `0x1494B40000`；DVA2=HDD1+2 @ `0x34566F3000` |
+### 2.1 mail（邮件/应用服务器）
 
-**关键修正**：此前 `zdb -e` 报 `cannot open rootbp [error=5]`，原因是偏移算错了 1 MiB。修正后三份根块副本的 Fletcher-4 校验全部 MATCH（`check_rootbp_fixed.py` + `evidence_fixed/` 36 × 512 KiB 块）。
+| 文件 | 来源 | 内容摘要 |
+|---|---|---|
+| `probe_mailvmx.txt` | obj 650 | 4 vCPU / 8 GiB / EFI / pvscsi / vmxnet3 / Ubuntu 24.04.2；磁盘 `[VMNAME]-000001.vmdk` |
+| `probe_maildesc.txt` | base VMDK 描述符 | `[VMNAME]-flat.vmdk` = 64 GiB，thin-provisioned，lsilogic |
+| `probe_mailsnap.txt` | delta 描述符 | `[VMNAME]-000001-delta.vmdk`，vmfsSparse，parentCID `<REDACTED-CID>` |
+| `probe_mailvmsd.txt` | VMSD | 快照「<SNAPSHOT-NAME>」，1 块磁盘 |
 
-**密文破坏范围**：仅每块盘的前 ~1027 MiB 被勒索密文覆写；其余 ~463 GiB 为明文完好区。根块 DVA 均落在完好区内。
+### 2.2 web server for ubuntu（Web 服务器）
+
+| 文件 | 来源 | 内容摘要 |
+|---|---|---|
+| `probe_webvmx.txt` | obj 415 | 16 vCPU / 32 GiB / EFI / pvscsi / vmxnet3 / Ubuntu 24.04.2；磁盘 `[VMNAME]-000001.vmdk` |
+| `probe_webbase.txt` | base VMDK 描述符 | `[VMNAME]-flat.vmdk` = 512 GiB，thin-provisioned，lsilogic |
+| `probe_webdesc.txt` | delta 描述符 | `[VMNAME]-000001-delta.vmdk`，vmfsSparse |
+| `probe_webvmsd.txt` | VMSD | 快照「<SNAPSHOT-NAME>」，1 块磁盘 |
