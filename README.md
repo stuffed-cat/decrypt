@@ -20,3 +20,4 @@ For VMs, the first 1027MiB is almost insignificant. The system itself likely exc
 密文只破坏了前 1027MiB（每块盘的前 ~1GiB 被勒索软件覆写）
 这个 ddump 证明 object 264 的 L3 block 完好
 那整个 pool 的状态就是：只有每块盘最前面那一小条被加密了，后面 463GiB 全是明文——
+而对于VM，前1027MiB重要？不重要
