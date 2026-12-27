@@ -23,7 +23,18 @@ For VMs, the first 1027MiB is almost insignificant. The system itself likely exc
 而对于VM，前1027MiB重要？不重要,通常来说都是无关数据  
 哦，对了，我们在计划把我们解密的过程和资料完整上传并开源，目前包含ext4 toolkit和其他东西，时间太紧缺，来不及。会完善repo  
 期待我明天的上传？hack————
+最新进度
+已确认读到的内容：
 
+文件系统结构：ext4 超级块校验通过，根目录枚举正常；/data 向下 4 层共 53 项，/var/lib 下的 Docker、containerd、redis 等目录能列出来。
+SafeLine WAF 的部署配置：/data/safeline/.env、docker-compose.yaml、resources/mgt/mgt.db（28,672B）、nginx 配置目录，以及 resources/postgres/data 的 PostgreSQL 数据目录结构。
+Docker 卷元数据：/var/lib/docker/volumes/metadata.db 已抽出，65,536B，SHA-256 校验前缀 [HASH_PREFIX_1]；image/overlay2/repositories.json 已抽出，10,451B，前缀 [HASH_PREFIX_2]。这两个是元数据文件，不是业务库。
+16 个容器的配置：其中 13 个已成功读出，包括 1Panel 自带的 OpenResty、MySQL、PostgreSQL、MongoDB、Redis、Grafana，以及 Halo、AFFiNE、phpMyAdmin、frpc 等。它们暴露了数据卷路径，例如：
+/opt/1panel/apps/mysql/mysql/data
+/opt/1panel/apps/postgresql/postgresql/data
+/opt/1panel/apps/halo/halo/data
+/opt/1panel/apps/affine/affine/data/storage
+运维记录：/home/[USERNAME]/.bash_history 等小文件已读出，
 ## 2. 已恢复的虚拟机描述符
 
 从 ZFS inline 对象（dnode bonus / 小文件）直接读出以下 VM 的完整配置：
