@@ -1,7 +1,7 @@
-> 以下说这么一大堆不如直接看我网站
-> next-cat.com
-> gateway.gitfox.studio
-> 数据都在，无需多少证据
+> 以下说这么一大堆不如直接看我网站  
+> next-cat.com  
+> gateway.gitfox.studio  
+> 数据都在，无需多少证据  
 
 所以如果你使用的是ZFS这种专门为可恢复设计的FileSystem
 所以 zpool import 应该能直接成功——根块在完好区、uberblock 在盘尾也完好、indirect blocks 也完好。
