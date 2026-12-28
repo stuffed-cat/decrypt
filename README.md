@@ -1,3 +1,8 @@
+> 以下说这么一大堆不如直接看我网站
+> next-cat.com
+> gateway.gitfox.studio
+> 数据都在，无需多少证据
+
 所以如果你使用的是ZFS这种专门为可恢复设计的FileSystem
 所以 zpool import 应该能直接成功——根块在完好区、uberblock 在盘尾也完好、indirect blocks 也完好。
 唯一的问题是：前 1027MiB 里如果有 data block 被密文覆盖，那些 block 的 checksum 会 fail，但 ZFS 的 copy-on-write 特性意味着只要 uberblock 指向的 rootbp 能读，  
@@ -23,6 +28,8 @@ For VMs, the first 1027MiB is almost insignificant. The system itself likely exc
 而对于VM，前1027MiB重要？不重要,通常来说都是无关数据  
 哦，对了，我们在计划把我们解密的过程和资料完整上传并开源，目前包含ext4 toolkit和其他东西，时间太紧缺，来不及。会完善repo  
 期待我明天的上传？hack————
+
+
 最新进度
 已确认读到的内容：
 
